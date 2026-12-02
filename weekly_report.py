@@ -19,6 +19,7 @@ import json
 import os
 import random
 import smtplib
+import time
 import sys
 from datetime import date, datetime, timedelta
 from email.message import EmailMessage
@@ -79,15 +80,24 @@ def send(html: str, text: str, subject: str, recipients: list[str]) -> None:
     msg["To"] = ", ".join(recipients)
     msg.set_content(text)
     msg.add_alternative(html, subtype="html")
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+    for attempt in range(3):  # Gmail sometimes drops the connection: retry
         try:
-            smtp.login(user, password)
-        except smtplib.SMTPAuthenticationError:
-            sys.exit(
-                "Gmail weigert de login (Username and Password not accepted). "
-                "Gebruik een app-wachtwoord in SMTP_PASSWORD, niet je gewone wachtwoord."
-            )
-        smtp.send_message(msg)
+            with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as smtp:
+                try:
+                    smtp.login(user, password)
+                except smtplib.SMTPAuthenticationError:
+                    sys.exit(
+                        "Gmail weigert de login (Username and Password not accepted). "
+                        "Gebruik een app-wachtwoord in SMTP_PASSWORD, niet je gewone wachtwoord."
+                    )
+                smtp.send_message(msg)
+            return
+        except (smtplib.SMTPServerDisconnected, smtplib.SMTPConnectError,
+                ConnectionError, TimeoutError) as exc:
+            if attempt == 2:
+                raise
+            print(f"Gmail-verbinding mislukt ({exc}), opnieuw over 30 s ...", flush=True)
+            time.sleep(30)
 
 
 def main() -> None:
