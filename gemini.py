@@ -81,6 +81,25 @@ def pick_model(lite: bool = False) -> str:
     return max(flash, key=_version)
 
 
+def _fallback_models(model: str) -> list[str]:
+    """Other models to try when `model` stays overloaded (503) or rate-limited, so the
+    free key gets another chance before the paid key. GEMINI_FALLBACK_MODELS
+    (comma separated) overrides the default: newest stable flash, then flash-lite."""
+    wanted = os.environ.get("GEMINI_FALLBACK_MODELS", "").strip()
+    try:
+        names = _models()
+    except GeminiError:
+        names = []
+    if wanted:
+        cands = [m.strip().removeprefix("models/") for m in wanted.split(",") if m.strip()]
+    else:
+        bad = r"image|tts|audio|live|exp|embedding|thinking|robotics|computer|preview|latest"
+        stable = sorted((n for n in names if "flash" in n and "lite" not in n
+                         and not re.search(bad, n)), key=_version, reverse=True)
+        cands = stable[:1] + ["gemini-flash-lite-latest"]
+    return [m for m in dict.fromkeys(cands) if m != model and (not names or m in names)][:2]
+
+
 def generate_json(model: str, system: str, prompt: str, schema: dict,
                   temperature: float = 0.6, thinking: str | None = None,
                   label: str = "") -> dict:
@@ -98,10 +117,17 @@ def generate_json(model: str, system: str, prompt: str, schema: dict,
         "generationConfig": config,
     }
     last = ""
-    for key_label, key in _keys():
+    refused: set[str] = set()
+    models = [model] + _fallback_models(model)
+    for key_label, key, use_model in [(kl, k, m) for kl, k in _keys() for m in models]:
+        if key_label in refused:
+            continue
+        if use_model != model:
+            print(f"  Gemini ({label}): probeer reservemodel {use_model} ({key_label} sleutel)",
+                  flush=True)
         for attempt in range(3):
             try:
-                r = requests.post(f"{API}/models/{model}:generateContent",
+                r = requests.post(f"{API}/models/{use_model}:generateContent",
                                   headers={"x-goog-api-key": key}, json=body, timeout=240)
             except requests.RequestException as exc:
                 last = f"verbinding mislukt: {exc}"
@@ -112,19 +138,20 @@ def generate_json(model: str, system: str, prompt: str, schema: dict,
                 continue
             if r.status_code in (429, 500, 502, 503, 504):
                 last = f"{key_label} sleutel {r.status_code}: {r.text[:200]}"
-                print(f"  Gemini ({label}, {key_label} sleutel) niet beschikbaar: {r.status_code}",
+                print(f"  Gemini ({label}, {key_label} sleutel, {use_model}) niet beschikbaar: {r.status_code}",
                       flush=True)
                 time.sleep(10 * (attempt + 1))
                 continue
             if r.status_code in (401, 402, 403):  # key refused / no credit: try the next key
                 last = f"{key_label} sleutel {r.status_code}: {r.text[:200]}"
                 print(f"  Gemini ({label}): {key_label} sleutel geweigerd ({r.status_code})", flush=True)
+                refused.add(key_label)
                 break
             if r.status_code != 200:
                 raise GeminiError(f"Gemini-fout {r.status_code}: {r.text[:300]}")
             data = r.json()
             u = data.get("usageMetadata", {})
-            USAGE.append({"label": label, "model": model, "key": key_label,
+            USAGE.append({"label": label, "model": use_model, "key": key_label,
                           "in": u.get("promptTokenCount", 0),
                           "out": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0),
                           "thoughts": u.get("thoughtsTokenCount", 0)})
