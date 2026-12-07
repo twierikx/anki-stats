@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>El diario de Thomas · 07-12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f5ef; --paper:#fffdf9; --ink:#1f1d1a; --muted:#6f6a61; --rule:#e4ded2;
+  --new:#2e8b57; --wrong:#c63a2f; --hard:#8b8476; --accent:#1f1d1a;
+  --l-new:rgba(46,139,87,.55); --l-rev:rgba(46,139,87,.4); --l-wrong:rgba(198,58,47,.42); --l-hard:rgba(139,132,118,.55);
+  --sheet:#ffffff; --shadow:0 -8px 30px rgba(30,25,15,.16); --chip:#efe9dd; --flame:#d9822b;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121211; --paper:#1a1918; --ink:#ece8e0; --muted:#a39d92; --rule:#2e2c29;
+    --new:#5cc985; --wrong:#ff6f61; --hard:#9b9488; --accent:#ece8e0;
+    --l-new:rgba(92,201,133,.5); --l-rev:rgba(92,201,133,.38); --l-wrong:rgba(255,111,97,.45); --l-hard:rgba(155,148,136,.55);
+    --sheet:#232220; --shadow:0 -8px 30px rgba(0,0,0,.5); --chip:#2b2926; --flame:#f0a04b;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Literata",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.62;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:22px 18px 140px}
+.sans,h1,h2,.kicker,.rubric,.legend,.review h3,.sheet,.foot,button,.sec{
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:18px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:44px;line-height:1;margin:6px 0 8px;font-weight:800;letter-spacing:-.02em;
+  font-variation-settings:"opsz" 96}
+.date{font-size:16px;color:var(--muted);font-style:italic}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;color:var(--muted);
+  padding:12px 0 16px;border-bottom:1px solid var(--rule)}
+.legend b{color:var(--ink);font-weight:700}
+.legend .hint{flex-basis:100%;font-size:13.5px}
+article{padding:22px 0 20px;border-bottom:1px solid var(--rule)}
+.rubric{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.rubric.positivo{color:var(--new)}
+h2{font-size:27px;line-height:1.15;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;
+  font-variation-settings:"opsz" 48}
+article.lead{border-bottom:3px solid var(--accent);padding-bottom:24px}
+article.lead h2{font-size:34px;line-height:1.08;font-weight:800;margin-bottom:14px}
+article.lead p:first-child::first-line{font-weight:600}
+article p{margin:0 0 10px}
+.breves{padding-top:22px}
+.sec{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin:0;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.breves article{padding:14px 0 12px}
+.breves h2{font-size:20.5px;margin-bottom:6px}
+.breves article p{font-size:17.5px;line-height:1.55}
+.breves .rubric{font-size:11.5px;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted)}
+.src a{color:inherit;text-underline-offset:3px}
+.w{cursor:pointer;text-underline-offset:5px;text-decoration-skip-ink:auto;
+  border-radius:3px;transition:background .15s;-webkit-tap-highlight-color:transparent}
+.w-nieuw{text-decoration:underline 1.5px var(--l-new)}
+.w-herhaald{text-decoration:underline 1.5px var(--l-rev)}
+.w-fout{text-decoration:underline wavy 1px var(--l-wrong)}
+.w-moeilijk{text-decoration:underline dotted 1.5px var(--l-hard)}
+.w.on,.w:focus-visible{background:var(--chip);outline:none}
+.sample{cursor:default;font-style:normal;font-family:"Literata",Georgia,serif;color:var(--ink)}
+.review{margin-top:26px;padding:18px;border:1px solid var(--rule);border-radius:16px;background:var(--paper)}
+.review h3{margin:0 0 4px;font-size:20px}
+.review p{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-family:"Literata",Georgia,serif;font-size:17px;color:var(--ink);
+  background:var(--chip);border:1.5px solid transparent;border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip.on{border-color:var(--wrong)}
+.pulse{margin-top:22px;padding:16px 18px;border:1px solid var(--rule);border-radius:16px;
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:14.5px;color:var(--muted)}
+.pulse .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.pulse .who{color:var(--ink);font-weight:600}
+.pulse .fl{color:var(--flame);font-weight:700}
+.pulse .fl.off{color:var(--muted);font-weight:600}
+.mini{display:flex;gap:6px;align-items:flex-end;height:44px;margin:14px 0 4px}
+.mini div{flex:1;text-align:center}
+.mini i{display:block;border-radius:3px 3px 1px 1px;background:var(--l-new);min-height:3px}
+.mini i.zero{background:var(--rule)}
+.mini span{display:block;font-size:11.5px;margin-top:4px}
+.pulse a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.foot{margin-top:28px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.foot a{color:inherit}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;
+  transform:translateY(110%);visibility:hidden;pointer-events:none;
+  transition:transform .22s ease-out,visibility 0s .22s}
+.sheet.open{transform:none;visibility:visible;pointer-events:auto;transition:transform .22s ease-out}
+.sheet .card{width:100%;max-width:640px;background:var(--sheet);box-shadow:var(--shadow);
+  border-radius:20px 20px 0 0;padding:14px 20px calc(18px + env(safe-area-inset-bottom))}
+.grip{width:40px;height:4px;border-radius:2px;background:var(--rule);margin:0 auto 12px}
+.kind{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.kind.nieuw,.kind.herhaald{color:var(--new)} .kind.fout{color:var(--wrong)} .kind.moeilijk{color:var(--muted)}
+.sw{font-size:32px;font-weight:800;line-height:1.1;margin:4px 0 2px}
+.st{font-size:15px;color:var(--muted)}
+.snl{font-family:"Literata",Georgia,serif;font-size:21px;margin:10px 0 14px}
+.close{width:100%;font-size:16px;font-weight:600;padding:12px;border-radius:12px;border:0;
+  background:var(--chip);color:var(--ink);cursor:pointer}
+@media (max-width:380px){h1{font-size:38px}h2{font-size:24px}article.lead h2{font-size:29px}body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style></head>
+<body><div class="wrap">
+<header><div class="kicker">El diario de Thomas</div>
+<h1>Noticias de hoy</h1><div class="date">lunes, 7 de diciembre de 2026</div></header>
+<div class="legend"><span><span class="w w-nieuw sample">groen</span> <b>10</b> uit je Anki</span><span><span class="w w-fout sample">rood</span> <b>4</b> fout beantwoord</span><span><span class="w w-moeilijk sample">gestippeld</span> <b>15</b> moeilijk</span><span class="hint">Tik op een woord voor de vertaling.</span></div>
+<article class="lead"><span class="rubric">Política</span><h2>Feijóo confía en cerrar un acuerdo con Vox antes de Nochebuena</h2><p>El Partido Popular y Vox intentan <span class="w w-herhaald" role="button" tabindex="0" data-i="2">acelerar</span> un pacto para un nuevo <span class="w w-moeilijk" role="button" tabindex="0" data-i="7">Ejecutivo</span>. Ambas formaciones buscan <span class="w w-fout" role="button" tabindex="0" data-i="3">ejecutar</span> la negociación antes del 23 de diciembre, fecha clave para la <span class="w w-fout" role="button" tabindex="0" data-i="0">actualidad</span> parlamentaria. El líder popular mantiene que una coalición ofrece una <span class="w w-herhaald" role="button" tabindex="0" data-i="4">ventaja</span> teórica en cuanto a estabilidad, aunque reconoció que cruzar dos culturas políticas diferentes es complejo. A pesar de la <span class="w w-fout" role="button" tabindex="0" data-i="5">ruptura</span> en algunas cuestiones, la afinidad programática avanza de forma <span class="w w-herhaald" role="button" tabindex="0" data-i="6">firme</span> y transparente.</p><p>Durante los actos institucionales, el dirigente del PP evitó <span class="w w-herhaald" role="button" tabindex="0" data-i="1">concretar</span> los detalles de los ministerios y aseguró que solo se habla de programas. Los contactos comenzaron inmediatamente después de las elecciones, celebrando reuniones en hoteles de Madrid. Mientras tanto, algunos <span class="w w-moeilijk" role="button" tabindex="0" data-i="8">barones</span> autonómicos reclaman una oposición moderada y tranquila al nuevo escenario político nacional. La presión temporal aumenta a medida que se aproximan las fechas navideñas y las Cortes se preparan para su solemne constitución.</p><div class="src">Bron: <a href="https://www.eldiario.es/politica/feijoo-confia-cerrar-acuerdo-programatico-gobierno-vox-nochebuena-espero-si_1_13720118.html" rel="noopener" target="_blank">elDiario.es</a></div></article><article><span class="rubric">Política</span><h2>Despedida institucional en el Congreso de los Diputados</h2><p>Francina Armengol ha encabezado el último acto institucional del Congreso antes del cambio político. La presidenta <span class="w w-moeilijk" role="button" tabindex="0" data-i="12">saliente</span> hizo un balance positivo de la legislatura y destacó varias <span class="w w-herhaald" role="button" tabindex="0" data-i="9">iniciativas</span> aprobadas. Durante su intervención, recordó que la democracia se basa en la integración y en el respeto mutuo entre diferentes colectivos sociales. Asimismo, abogó por mantener un sistema abierto frente a las divisiones actuales.</p><p>Varios representantes políticos participaron en esta jornada solemne en la Cámara Baja. Los discursos <span class="w w-moeilijk" role="button" tabindex="0" data-i="11">enfatizaron</span> la importancia de proteger los derechos ciudadanos conseguidos durante décadas. Con un tono constructivo, se puso fin a una etapa parlamentaria marcada por intensos <span class="w w-herhaald" role="button" tabindex="0" data-i="10">debates</span> y profundas transformaciones sociales en todo el territorio nacional.</p><div class="src">Bron: <a href="https://www.eldiario.es/politica/armengol-despide-presidenta-congreso-no-hay-democracia-sostenga-rechazo-exclusion_1_13720005.html" rel="noopener" target="_blank">elDiario.es</a></div></article><article><span class="rubric positivo">Sociedad</span><h2>Historias de superación personal contra la soledad no deseada</h2><p>Quima Velasco comparte su <span class="w w-moeilijk" role="button" tabindex="0" data-i="17">testimonio</span> sobre cómo aprender a vivir sola tras muchos años de matrimonio. Con total <span class="w w-herhaald" role="button" tabindex="0" data-i="13">sinceridad</span>, explica que esta nueva <span class="w w-herhaald" role="button" tabindex="0" data-i="15">fase</span> le aporta una tranquilidad inesperada. Su historia refleja una realidad compleja que afecta a numerosas personas mayores en la <span class="w w-fout" role="button" tabindex="0" data-i="0">actualidad</span>. A través del apoyo social, muchas mujeres logran transformar sus debilidades en fortalezas <span class="w w-herhaald" role="button" tabindex="0" data-i="14">cotidianas</span>.</p><p>Por otro lado, Maribel relata su experiencia como cuidadora en un entorno familiar difícil. Ambas protagonistas participan en programas locales diseñados para combatir el <span class="w w-moeilijk" role="button" tabindex="0" data-i="16">aislamiento</span> en la vejez. Estas iniciativas demuestran que compartir vivencias ayuda a superar los momentos más duros con optimismo y dignidad.</p><div class="src">Bron: <a href="https://www.lavanguardia.com/podcast/metamorfosis/20261206/11697865/quima-velasco-71-anos-sola-vivo-sola-he-aprendido-feliz-he-dejado-50-anos-matrimonio-me-hacia-desdichada-brl.html" rel="noopener" target="_blank">La Vanguardia</a></div></article><article><span class="rubric positivo">Sociedad</span><h2>Los castellers de Sants recuperan su nivel más exigente</h2><p>La <span class="w w-moeilijk" role="button" tabindex="0" data-i="19">emblemática</span> colla castellera de Sants ha conseguido recuperar una de sus construcciones más <span class="w w-moeilijk" role="button" tabindex="0" data-i="18">difíciles</span> después de varios años. Este logro colectivo demuestra la importancia de trabajar en equipo y mantener viva la tradición del barrio. En los <span class="w w-moeilijk" role="button" tabindex="0" data-i="20">ensayos</span> semanales participan personas de todas las edades, fomentando una convivencia intergeneracional única. Cada torre humana representa un esfuerzo común donde cada miembro cumple una función indispensable para alcanzar el éxito colectivo.</p><div class="src">Bron: <a href="https://www.lavanguardia.com/vivo/tendencias/20261206/11693926/como-construir-barrio-barrio-desaparece-messi-castells.html" rel="noopener" target="_blank">La Vanguardia</a></div></article><section class="breves"><h3 class="sec">En breve</h3><article><span class="rubric">Economía</span><h2>El Banco de España analiza posibles riesgos financieros en el sector tecnológico</h2><p>El Banco de España estudia con <span class="w w-herhaald" role="button" tabindex="0" data-i="21">prudencia</span> la evolución de las grandes empresas ligadas a la inteligencia artificial ante una posible corrección de los mercados. La institución advierte sobre el elevado <span class="w w-moeilijk" role="button" tabindex="0" data-i="22">endeudamiento</span> corporativo y la alta volatilidad <span class="w w-moeilijk" role="button" tabindex="0" data-i="23">bursátil</span>. A pesar de estos avisos, los analistas recuerdan que el sistema financiero español muestra suficiente solidez frente a shocks externos.</p><div class="src">Bron: <a href="https://www.eldiario.es/economia/banco-espana-analiza-posible-crash-ia-similar-puntocom_1_13717650.html" rel="noopener" target="_blank">elDiario.es</a></div></article><article><span class="rubric positivo">España</span><h2>Un pequeño municipio aragonés busca gestores para su tienda rural</h2><p>El ayuntamiento de Urriés ha sacado a concurso público la gestión de su establecimiento <span class="w w-moeilijk" role="button" tabindex="0" data-i="25">multiservicios</span> y bar para garantizar la calidad de vida de los vecinos. Esta <span class="w w-herhaald" role="button" tabindex="0" data-i="9">iniciativa</span> facilita la compra diaria en zonas <span class="w w-moeilijk" role="button" tabindex="0" data-i="26">despobladas</span> mediante un servicio directo. Emprender en un entorno rural exige <span class="w w-fout" role="button" tabindex="0" data-i="24">vocación</span> comunitaria para mantener vivas las tradiciones locales.</p><div class="src">Bron: <a href="https://www.eldiario.es/aragon/sociedad/amazon-rural-urries-pueblo-zaragoza-busca-gestione-anos-despues-apertura_1_13718708.html" rel="noopener" target="_blank">elDiario.es</a></div></article><article><span class="rubric">Sociedad</span><h2>La curiosa tendencia de visitar supermercados extranjeros durante los viajes</h2><p>Explorar comercios de alimentación local se ha convertido en una de las actividades turísticas más populares entre los viajeros actuales. Conocer las <span class="w w-moeilijk" role="button" tabindex="0" data-i="27">estanterías</span> de otros países permite comprender mejor la <span class="w w-herhaald" role="button" tabindex="0" data-i="14">cotidianidad</span> y la cultura popular del destino elegido. Este hábito cotidiano ofrece una <span class="w w-moeilijk" role="button" tabindex="0" data-i="28">perspectiva</span> muy auténtica y diferente sobre la vida diaria de sus habitantes.</p><div class="src">Bron: <a href="https://www.eldiario.es/viajes/museo-lineal-obsesiona-visitar-supermercados-viajamos_1_13717914.html" rel="noopener" target="_blank">elDiario.es</a></div></article></section>
+<section class="review"><h3>Herhaal deze woorden</h3><p>Deze had je de afgelopen twee weken fout in Anki. Tik voor de betekenis.</p><div class="chips"><button class="chip" data-i="29">peculiar</button><button class="chip" data-i="30">el susto</button><button class="chip" data-i="31">la denuncia</button><button class="chip" data-i="32">acomodar</button><button class="chip" data-i="33">el requisito</button><button class="chip" data-i="34">cesar</button><button class="chip" data-i="35">el recinto</button><button class="chip" data-i="36">el palo</button><button class="chip" data-i="37">la observación</button><button class="chip" data-i="38">consiguiente</button><button class="chip" data-i="39">la apariencia</button><button class="chip" data-i="40">la reflexión</button><button class="chip" data-i="41">el vestido</button><button class="chip" data-i="42">el cultivo</button><button class="chip" data-i="43">acumular</button><button class="chip" data-i="44">sacudir</button><button class="chip" data-i="45">la birra (coloq.)</button><button class="chip" data-i="46">brotar</button><button class="chip" data-i="47">mediano</button><button class="chip" data-i="48">afrontar</button><button class="chip" data-i="49">necesariamente</button><button class="chip" data-i="50">la reforma</button><button class="chip" data-i="51">la pasta (coloq.)</button><button class="chip" data-i="52">el oficio</button><button class="chip" data-i="53">rendir</button><button class="chip" data-i="54">judicial</button><button class="chip" data-i="0">la actualidad</button><button class="chip" data-i="55">ejemplar</button><button class="chip" data-i="56">el esclavo</button><button class="chip" data-i="57">el tratado</button><button class="chip" data-i="3">ejecutar</button><button class="chip" data-i="58">el invento</button><button class="chip" data-i="59">privar</button><button class="chip" data-i="60">el azar</button><button class="chip" data-i="61">callado</button><button class="chip" data-i="62">asignar</button><button class="chip" data-i="5">la ruptura</button><button class="chip" data-i="63">el rango</button><button class="chip" data-i="64">el colaborador</button><button class="chip" data-i="24">la vocación</button></div></section>
+<section class="pulse"><div class="row"><span><span class="fl off">🔥 0</span> <span class="who">Thomas</span></span><span><span class="fl off">🔥 0</span> <span class="who">Margot</span></span></div><div class="mini" aria-label="Herhalingen per dag, laatste 7 dagen"><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>di</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>wo</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>do</span></div><div><i class="" style="height:12px" title="40 herhalingen"></i><span>vr</span></div><div><i class="" style="height:36px" title="118 herhalingen"></i><span>za</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>zo</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>ma</span></div></div><div class="row"><span>Gisteren <b class="who">0</b> herhalingen</span><span>7 dagen <b class="who">158</b></span><a href="../stats/">Alle statistieken →</a></div></section>
+<div class="foot">Noticias reales de las fuentes enlazadas, contadas de nuevo en español
+(nivel B2) por Gemini. Comprueba los detalles en el artículo original.<br>
+<a href="archief.html">Archief</a> · bijgewerkt 05:00</div>
+</div>
+<div class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-live="polite"><div class="card">
+<div class="grip"></div><div class="kind"></div><div class="sw"></div><div class="st"></div>
+<div class="snl"></div><button class="close" type="button">Sluiten</button></div></div>
+<script type="application/json" id="words">[{"w": "la actualidad", "nl": "actualiteit, het heden", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "precisar", "nl": "preciseren; nodig hebben", "t": "werkwoord", "k": "herhaald"}, {"w": "acelerar", "nl": "versnellen", "t": "werkwoord", "k": "herhaald"}, {"w": "ejecutar", "nl": "uitvoeren", "t": "werkwoord", "k": "fout"}, {"w": "la ventaja", "nl": "voordeel", "t": "zelfst. nw. (vr.)", "k": "herhaald"}, {"w": "la ruptura", "nl": "breuk", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "firme", "nl": "vast, stevig", "t": "bijv. nw.", "k": "herhaald"}, {"w": "ejecutivo", "nl": "regering, uitvoerende macht", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "barón", "nl": "invloedrijke partijleider (regionaal)", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "la iniciativa", "nl": "initiatief", "t": "zelfst. nw. (vr.)", "k": "herhaald"}, {"w": "el debate", "nl": "debat", "t": "zelfst. nw. (mnl.)", "k": "herhaald"}, {"w": "enfatizar", "nl": "benadrukken", "t": "werkwoord", "k": "moeilijk"}, {"w": "saliente", "nl": "aftredend, uittredend", "t": "bijv. nw.", "k": "moeilijk"}, {"w": "sincero", "nl": "oprecht", "t": "zelfst. nw. (vr.)", "k": "herhaald"}, {"w": "cotidiano", "nl": "dagelijks, alledaags", "t": "bijv. nw.", "k": "herhaald"}, {"w": "la fase", "nl": "fase", "t": "zelfst. nw. (vr.)", "k": "herhaald"}, {"w": "aislamiento", "nl": "isolatie, afzondering", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "testimonio", "nl": "getuigenis", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "difícil", "nl": "moeilijk", "t": "bijv. nw.", "k": "moeilijk"}, {"w": "emblemático", "nl": "emblematisch, kenmerkend", "t": "bijv. nw.", "k": "moeilijk"}, {"w": "ensayo", "nl": "repetitie", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "prudente", "nl": "voorzichtig, verstandig", "t": "zelfst. nw. (vr.)", "k": "herhaald"}, {"w": "endeudamiento", "nl": "schuldenopbouw", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "bursátil", "nl": "beurs-", "t": "bijv. nw.", "k": "moeilijk"}, {"w": "la vocación", "nl": "roeping", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "multiservicios", "nl": "voor meerdere diensten", "t": "bijv. nw.", "k": "moeilijk"}, {"w": "despoblado", "nl": "ontvolkt", "t": "bijv. nw.", "k": "moeilijk"}, {"w": "estantería", "nl": "schap, boekenplank", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "perspectiva", "nl": "perspectief", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "peculiar", "nl": "eigenaardig", "t": "bijv. nw.", "k": "fout"}, {"w": "el susto", "nl": "schrik", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "la denuncia", "nl": "aangifte; aanklacht", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "acomodar", "nl": "plaatsen; zich installeren", "t": "werkwoord", "k": "fout"}, {"w": "el requisito", "nl": "vereiste", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "cesar", "nl": "ophouden", "t": "werkwoord", "k": "fout"}, {"w": "el recinto", "nl": "terrein, omheinde ruimte", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "el palo", "nl": "stok; (coloq.) gedoe", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "la observación", "nl": "waarneming; opmerking", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "consiguiente", "nl": "daaruit volgend", "t": "bijv. nw.", "k": "fout"}, {"w": "la apariencia", "nl": "uiterlijk, schijn", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "la reflexión", "nl": "bezinning, overweging", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "el vestido", "nl": "jurk", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "el cultivo", "nl": "teelt, gewas", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "acumular", "nl": "ophopen, verzamelen", "t": "werkwoord", "k": "fout"}, {"w": "sacudir", "nl": "schudden", "t": "werkwoord", "k": "fout"}, {"w": "la birra (coloq.)", "nl": "het biertje", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "brotar", "nl": "ontspruiten, opwellen", "t": "werkwoord", "k": "fout"}, {"w": "mediano", "nl": "middelgroot, gemiddeld; middelste", "t": "bijv. nw.", "k": "fout"}, {"w": "afrontar", "nl": "het hoofd bieden aan, aangaan", "t": "werkwoord", "k": "fout"}, {"w": "necesariamente", "nl": "noodzakelijkerwijs", "t": "bijwoord", "k": "fout"}, {"w": "la reforma", "nl": "hervorming; verbouwing", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "la pasta (coloq.)", "nl": "de poen, het geld", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "el oficio", "nl": "beroep, ambacht", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "rendir", "nl": "opbrengen, presteren; zich overgeven", "t": "werkwoord", "k": "fout"}, {"w": "judicial", "nl": "gerechtelijk", "t": "bijv. nw.", "k": "fout"}, {"w": "ejemplar", "nl": "voorbeeldig", "t": "bijv. nw.", "k": "fout"}, {"w": "el esclavo", "nl": "slaaf", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "el tratado", "nl": "verdrag", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "el invento", "nl": "uitvinding", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "privar", "nl": "beroven van, ontnemen", "t": "werkwoord", "k": "fout"}, {"w": "el azar", "nl": "toeval", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "callado", "nl": "stil, zwijgzaam", "t": "bijv. nw.", "k": "fout"}, {"w": "asignar", "nl": "toewijzen", "t": "werkwoord", "k": "fout"}, {"w": "el rango", "nl": "rang", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "el colaborador", "nl": "medewerker", "t": "zelfst. nw. (mnl.)", "k": "fout"}]</script>
+<script>
+const W = JSON.parse(document.getElementById('words').textContent);
+const sheet = document.getElementById('sheet');
+const KIND = {nieuw:'Recent geleerd in Anki', herhaald:'Herhaald in Anki', fout:'Fout beantwoord in Anki', moeilijk:'Moeilijk woord'};
+let current = null;
+function close(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true');
+  if(current) current.classList.remove('on'); current = null; }
+function open(el){
+  if(current === el){ close(); return; }
+  if(current) current.classList.remove('on');
+  const w = W[+el.dataset.i];
+  const k = sheet.querySelector('.kind'); k.className = 'kind ' + w.k; k.textContent = KIND[w.k];
+  sheet.querySelector('.sw').textContent = w.w;
+  sheet.querySelector('.st').textContent = w.t || '';
+  sheet.querySelector('.snl').textContent = w.nl || '–';
+  el.classList.add('on'); current = el;
+  sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false');
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-i]');
+  if(el){ open(el); return; }
+  if(e.target.closest('.close')) close();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') close();
+  const el = e.target.closest && e.target.closest('.w[data-i]');
+  if(el && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); open(el); }
+});
+</script>
+</body></html>
