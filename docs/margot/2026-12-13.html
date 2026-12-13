@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>El diario de Margot · 13-12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f5ef; --paper:#fffdf9; --ink:#1f1d1a; --muted:#6f6a61; --rule:#e4ded2;
+  --new:#2e8b57; --wrong:#c63a2f; --hard:#8b8476; --accent:#1f1d1a;
+  --l-new:rgba(46,139,87,.55); --l-rev:rgba(46,139,87,.4); --l-wrong:rgba(198,58,47,.42); --l-hard:rgba(139,132,118,.55);
+  --sheet:#ffffff; --shadow:0 -8px 30px rgba(30,25,15,.16); --chip:#efe9dd; --flame:#d9822b;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121211; --paper:#1a1918; --ink:#ece8e0; --muted:#a39d92; --rule:#2e2c29;
+    --new:#5cc985; --wrong:#ff6f61; --hard:#9b9488; --accent:#ece8e0;
+    --l-new:rgba(92,201,133,.5); --l-rev:rgba(92,201,133,.38); --l-wrong:rgba(255,111,97,.45); --l-hard:rgba(155,148,136,.55);
+    --sheet:#232220; --shadow:0 -8px 30px rgba(0,0,0,.5); --chip:#2b2926; --flame:#f0a04b;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Literata",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.62;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:22px 18px 140px}
+.sans,h1,h2,.kicker,.rubric,.legend,.review h3,.sheet,.foot,button,.sec{
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:18px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:44px;line-height:1;margin:6px 0 8px;font-weight:800;letter-spacing:-.02em;
+  font-variation-settings:"opsz" 96}
+.date{font-size:16px;color:var(--muted);font-style:italic}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;color:var(--muted);
+  padding:12px 0 16px;border-bottom:1px solid var(--rule)}
+.legend b{color:var(--ink);font-weight:700}
+.legend .hint{flex-basis:100%;font-size:13.5px}
+article{padding:22px 0 20px;border-bottom:1px solid var(--rule)}
+.rubric{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.rubric.positivo{color:var(--new)}
+h2{font-size:27px;line-height:1.15;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;
+  font-variation-settings:"opsz" 48}
+article.lead{border-bottom:3px solid var(--accent);padding-bottom:24px}
+article.lead h2{font-size:34px;line-height:1.08;font-weight:800;margin-bottom:14px}
+article.lead p:first-child::first-line{font-weight:600}
+article p{margin:0 0 10px}
+.breves{padding-top:22px}
+.sec{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin:0;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.breves article{padding:14px 0 12px}
+.breves h2{font-size:20.5px;margin-bottom:6px}
+.breves article p{font-size:17.5px;line-height:1.55}
+.breves .rubric{font-size:11.5px;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted)}
+.src a{color:inherit;text-underline-offset:3px}
+.w{cursor:pointer;text-underline-offset:5px;text-decoration-skip-ink:auto;
+  border-radius:3px;transition:background .15s;-webkit-tap-highlight-color:transparent}
+.w-nieuw{text-decoration:underline 1.5px var(--l-new)}
+.w-herhaald{text-decoration:underline 1.5px var(--l-rev)}
+.w-fout{text-decoration:underline wavy 1px var(--l-wrong)}
+.w-moeilijk{text-decoration:underline dotted 1.5px var(--l-hard)}
+.w.on,.w:focus-visible{background:var(--chip);outline:none}
+.sample{cursor:default;font-style:normal;font-family:"Literata",Georgia,serif;color:var(--ink)}
+.review{margin-top:26px;padding:18px;border:1px solid var(--rule);border-radius:16px;background:var(--paper)}
+.review h3{margin:0 0 4px;font-size:20px}
+.review p{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-family:"Literata",Georgia,serif;font-size:17px;color:var(--ink);
+  background:var(--chip);border:1.5px solid transparent;border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip.on{border-color:var(--wrong)}
+.pulse{margin-top:22px;padding:16px 18px;border:1px solid var(--rule);border-radius:16px;
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:14.5px;color:var(--muted)}
+.pulse .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.pulse .who{color:var(--ink);font-weight:600}
+.pulse .fl{color:var(--flame);font-weight:700}
+.pulse .fl.off{color:var(--muted);font-weight:600}
+.mini{display:flex;gap:6px;align-items:flex-end;height:44px;margin:14px 0 4px}
+.mini div{flex:1;text-align:center}
+.mini i{display:block;border-radius:3px 3px 1px 1px;background:var(--l-new);min-height:3px}
+.mini i.zero{background:var(--rule)}
+.mini span{display:block;font-size:11.5px;margin-top:4px}
+.pulse a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.foot{margin-top:28px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.foot a{color:inherit}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;
+  transform:translateY(110%);visibility:hidden;pointer-events:none;
+  transition:transform .22s ease-out,visibility 0s .22s}
+.sheet.open{transform:none;visibility:visible;pointer-events:auto;transition:transform .22s ease-out}
+.sheet .card{width:100%;max-width:640px;background:var(--sheet);box-shadow:var(--shadow);
+  border-radius:20px 20px 0 0;padding:14px 20px calc(18px + env(safe-area-inset-bottom))}
+.grip{width:40px;height:4px;border-radius:2px;background:var(--rule);margin:0 auto 12px}
+.kind{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.kind.nieuw,.kind.herhaald{color:var(--new)} .kind.fout{color:var(--wrong)} .kind.moeilijk{color:var(--muted)}
+.sw{font-size:32px;font-weight:800;line-height:1.1;margin:4px 0 2px}
+.st{font-size:15px;color:var(--muted)}
+.snl{font-family:"Literata",Georgia,serif;font-size:21px;margin:10px 0 14px}
+.close{width:100%;font-size:16px;font-weight:600;padding:12px;border-radius:12px;border:0;
+  background:var(--chip);color:var(--ink);cursor:pointer}
+@media (max-width:380px){h1{font-size:38px}h2{font-size:24px}article.lead h2{font-size:29px}body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style></head>
+<body><div class="wrap">
+<header><div class="kicker">El diario de Margot</div>
+<h1>Noticias de hoy</h1><div class="date">domingo, 13 de diciembre de 2026</div></header>
+<div class="legend"><span><span class="w w-nieuw sample">groen</span> <b>32</b> uit je Anki</span><span><span class="w w-fout sample">rood</span> <b>0</b> fout beantwoord</span><span><span class="w w-moeilijk sample">gestippeld</span> <b>22</b> moeilijk</span><span class="hint">Tik op een woord voor de vertaling.</span></div>
+<article class="lead"><span class="rubric">Política</span><h2>Puigdemont pisa de nuevo Cataluña</h2><p>Carles Puigdemont ha aterrizado en el aeropuerto de Barcelona-El Prat procedente de Bruselas, tras más de nueve años fuera del país <span class="w w-nieuw" role="button" tabindex="0" data-i="6">debido a</span> las causas judiciales del referéndum. Al llegar, el coche oficial no pudo acceder a la <span class="w w-nieuw" role="button" tabindex="0" data-i="11">pista</span>, por lo que el dirigente tuvo que coger un autobús interno y después se marchó en un turismo conducido por el rapero Valtònyc. Su retorno a España se ha producido sin riesgo de <span class="w w-herhaald" role="button" tabindex="0" data-i="4">detención</span> porque el Tribunal Supremo archivó su caso a raíz de la <span class="w w-moeilijk" role="button" tabindex="0" data-i="17">amnistía</span> y el juez le retiró la orden de arresto.</p><p>En la sede parlamentaria, el <span class="w w-moeilijk" role="button" tabindex="0" data-i="15">expresident</span> ha encontrado un <span class="w w-moeilijk" role="button" tabindex="0" data-i="16">auditorio</span> que parecía <span class="w w-nieuw" role="button" tabindex="0" data-i="0">estar a reventar</span> para darle la bienvenida. Allí estaban reunidos los expresidentes de la Generalitat Jordi Pujol, Artur Mas, Quim Torra y Pere Aragonès en un encuentro <span class="w w-moeilijk" role="button" tabindex="0" data-i="13">a puerta cerrada</span> antes de las intervenciones. <span class="w w-herhaald" role="button" tabindex="0" data-i="5">En cambio</span>, ni el president Salvador Illa ni los miembros de su Govern han acudido a esta cita solemne, aunque sí <span class="w w-herhaald" role="button" tabindex="0" data-i="1">se presentaron</span> dos miembros socialistas de la Mesa del Parlament.</p><p>Durante su discurso, el dirigente independentista pidió disculpas por <span class="w w-nieuw" role="button" tabindex="0" data-i="9">tardar</span> tanto en regresar y defendió con firmeza la consulta del 1 de octubre. Afirmó que aquella votación y la posterior declaración constituyeron actos legítimos de una asamblea democrática, y aseguró que durante su exilio no buscó <span class="w w-moeilijk" role="button" tabindex="0" data-i="18">atajos</span> de carácter individual. Al valorar el tiempo transcurrido, admitió que el movimiento ha sacado lecciones tanto de los fallos propios como de los cometidos por adversarios en un terreno <span class="w w-nieuw" role="button" tabindex="0" data-i="12">ajeno</span>.</p><p>Puigdemont subrayó también la necesidad de <span class="w w-nieuw" role="button" tabindex="0" data-i="2">tomar en serio</span> los nuevos retos sociales, mencionando desde el auge de la extrema derecha hasta el desarrollo tecnológico. Con la mirada puesta en 2027, recalcó que este proyecto debe incluir a las personas que han venido de fuera recientemente para ganarse la vida. Por su parte, el presidente de la cámara, Josep Rull, definió la jornada como una victoria colectiva y recordó lo difícil que resulta <span class="w w-herhaald" role="button" tabindex="0" data-i="7">aguantar</span> tantos años lejos del hogar.</p><p><span class="w w-nieuw" role="button" tabindex="0" data-i="3">Desde luego</span>, este acontecimiento institucional llega en un momento electoral delicado para su formación. Las encuestas pronostican un retroceso de Junts frente a otras opciones soberanistas, por lo que este <span class="w w-moeilijk" role="button" tabindex="0" data-i="14">baño de masas</span> busca servir de impulso político. A partir de ahora, queda pendiente saber cuándo mantendrán una reunión formal Illa y el expresident, en una etapa donde los partidos deben <span class="w w-nieuw" role="button" tabindex="0" data-i="8">resolver</span> un <span class="w w-nieuw" role="button" tabindex="0" data-i="10">asunto</span> complejo y lleno de debate.</p><div class="src">Bron: <a href="https://www.eldiario.es/catalunya/puigdemont-emprende-viaje-regreso-catalunya-nueve-anos-belgica_1_13690321.html" rel="noopener" target="_blank">elDiario.es</a></div></article><article><span class="rubric">Cultura</span><h2>Novedades literarias para no dejar de leer</h2><p>Seleccionar lecturas destacadas del año siempre supone dejar algún título valioso fuera, pero elaborar una <span class="w w-moeilijk" role="button" tabindex="0" data-i="25">recopilación</span> ayuda a <span class="w w-nieuw" role="button" tabindex="0" data-i="21">estar al día</span> de las <span class="w w-herhaald" role="button" tabindex="0" data-i="20">publicaciones</span> más llamativas. Los autores se esfuerzan <span class="w w-nieuw" role="button" tabindex="0" data-i="24">para que</span> las historias emocionen, demostrando que la ficción hispánica vive una etapa muy sólida con novelistas veteranos y voces <span class="w w-moeilijk" role="button" tabindex="0" data-i="26">emergentes</span> que conectan con el <span class="w w-nieuw" role="button" tabindex="0" data-i="19">patrimonio cultural</span> de nuestro tiempo.</p><p>En este panorama destaca el trabajo de Sergio del Molino sobre Rosario Weiss, la hija de Goya, que revisa la figura del pintor a través de un enfoque íntimo. Asimismo, la mexicana Elma Correa analiza en su premiada narración el choque y la separación de dos amigas en la frontera con Estados Unidos. Son libros pensados para no <span class="w w-nieuw" role="button" tabindex="0" data-i="22">dejar tirado</span> al lector curioso, que busca argumentos con fondo.</p><p>A estas propuestas se añaden obras variadas como la trama universitaria de Sara Barquinero o el regreso de Fernando Aramburu al verano de 1997 en el País Vasco, junto a la prosa <span class="w w-moeilijk" role="button" tabindex="0" data-i="27">punzante</span> de Eva Baltasar y el relato histórico de José Ignacio Carnero. Leer <span class="w w-nieuw" role="button" tabindex="0" data-i="23">un montón</span> de páginas de buena calidad es una magnífica oportunidad para comprender la sociedad actual.</p><div class="src">Bron: <a href="https://www.eldiario.es/cultura/libros/mejores-libros-ficcion-2026_1_13724680.html" rel="noopener" target="_blank">elDiario.es</a></div></article><article><span class="rubric positivo">Economía</span><h2>El heko empieza a circular en pueblos del norte</h2><p>Un conjunto de municipios de Guipúzcoa y Navarra ha <span class="w w-herhaald" role="button" tabindex="0" data-i="35">puesto</span> en marcha el heko, una moneda pensada <span class="w w-nieuw" role="button" tabindex="0" data-i="24">para que</span> cualquier <span class="w w-nieuw" role="button" tabindex="0" data-i="31">pyme</span> de barrio reciba más apoyo frente a una gran <span class="w w-nieuw" role="button" tabindex="0" data-i="28">multinacional</span>. La <span class="w w-moeilijk" role="button" tabindex="0" data-i="34">divisa</span> mantiene una <span class="w w-moeilijk" role="button" tabindex="0" data-i="32">equivalencia</span> exacta con el euro y los usuarios pueden utilizarla mediante una aplicación telefónica, una tarjeta o billetes físicos que van desde uno hasta cincuenta hekos tras pagar una cuota anual.</p><p>Los billetes se consiguen en puntos de cambio específicos y recogen referencias a paisajes, símbolos y mujeres relevantes de cada <span class="w w-moeilijk" role="button" tabindex="0" data-i="33">comarca</span>. Aunque <span class="w w-herhaald" role="button" tabindex="0" data-i="29">por ahora</span> solo funciona en Oarsoaldea y el Baztán, los organizadores tienen un gran <span class="w w-nieuw" role="button" tabindex="0" data-i="30">interés</span> en coordinar esta herramienta en el futuro con el eusko, que ya circula en el País Vasco francés, siempre que terminen las gestiones jurídicas pendientes.</p><div class="src">Bron: <a href="https://www.eldiario.es/euskadi/billetes-heko-nueva-moneda-vasca-circulacion-par-comarcas-gipuzkoa-navarra_1_13723295.html" rel="noopener" target="_blank">elDiario.es</a></div></article><article><span class="rubric">Cultura</span><h2>Una catedrática asume el mando de la RAE</h2><p>Inés Fernández-Ordóñez se ha convertido en la primera mujer elegida para dirigir la Real Academia Española en más de trescientos años. La <span class="w w-moeilijk" role="button" tabindex="0" data-i="41">filóloga</span> recordó que la presencia de académicas ha crecido de forma constante hasta <span class="w w-herhaald" role="button" tabindex="0" data-i="37">alcanzar</span> casi una tercera parte de los miembros, lo cual facilita acceder a cargos de máxima responsabilidad sin sentirse <span class="w w-herhaald" role="button" tabindex="0" data-i="36">desanimado</span> ante las tradiciones de la entidad.</p><p>La nueva directora subrayó que el <span class="w w-moeilijk" role="button" tabindex="0" data-i="39">ceremonial</span> histórico de la academia tiene un valor especial que conviene cuidar, ya que despierta la simpatía del público general. Al mismo tiempo, explicó que la institución colabora activamente con la sociedad al ofrecer el diccionario de manera gratuita en la red, por lo que espera que el Gobierno mantenga la <span class="w w-moeilijk" role="button" tabindex="0" data-i="40">subvención</span> pública imprescindible para <span class="w w-nieuw" role="button" tabindex="0" data-i="38">cumplir</span> sus tareas científicas.</p><div class="src">Bron: <a href="https://www.lavanguardia.com/cultura/20261212/11706374/ines-fernandez-ordonez-espero-nuevo-gobierno-mantenga-subvencion-rae.html" rel="noopener" target="_blank">La Vanguardia</a></div></article><section class="breves"><h3 class="sec">En breve</h3><article><span class="rubric positivo">Sociedad</span><h2>Alimentación asequible en los bajos de Barcelona</h2><p>El Ayuntamiento de Barcelona prepara la apertura del primer supermercado de <span class="w w-moeilijk" role="button" tabindex="0" data-i="45">titularidad</span> pública en la Marina del Prat Vermell, una zona en plena transformación residencial. El establecimiento estará situado en el <span class="w w-herhaald" role="button" tabindex="0" data-i="43">bajo</span> de un edificio protegido y su gestión corresponderá a una entidad <span class="w w-moeilijk" role="button" tabindex="0" data-i="44">sin ánimo de lucro</span>, con la meta de ofrecer una cesta básica económica y vincular su actividad a la <span class="w w-nieuw" role="button" tabindex="0" data-i="42">Formación Profesional</span> de los jóvenes.</p><div class="src">Bron: <a href="https://www.20minutos.es/cataluna/barcelona/asi-sera-primer-supermercado-publico-barcelona-barrio-elegido-prevision-apertura-2027_7070435_0.html" rel="noopener" target="_blank">20minutos</a></div></article><article><span class="rubric">Cultura</span><h2>Preparar buen café sin salir de casa</h2><p>Montar un pequeño espacio <span class="w w-herhaald" role="button" tabindex="0" data-i="47">propio</span> para saborear una taza recién hecha es una de las recomendaciones más atractivas de estas <span class="w w-herhaald" role="button" tabindex="0" data-i="50">fiestas</span>, ya sea con máquinas automáticas o prensadores manuales. Los aficionados pueden organizar recipientes <span class="w w-moeilijk" role="button" tabindex="0" data-i="48">herméticos</span> y tazas en una <span class="w w-moeilijk" role="button" tabindex="0" data-i="49">encimera</span> ordenada <span class="w w-nieuw" role="button" tabindex="0" data-i="24">para que</span> preparar bebidas frías o calientes se convierta en una agradable costumbre diaria sin <span class="w w-nieuw" role="button" tabindex="0" data-i="46">ir con prisa</span>.</p><div class="src">Bron: <a href="https://www.lavanguardia.com/comer/20261212/11705792/que-regalar-amante-cafe-navidad-ideas-acertar-perfil-brl.html" rel="noopener" target="_blank">La Vanguardia</a></div></article><article><span class="rubric">Clima</span><h2>Deterioro grave en la masa forestal</h2><p>Los parques nacionales de España sufren un <span class="w w-moeilijk" role="button" tabindex="0" data-i="51">empeoramiento</span> continuo <span class="w w-nieuw" role="button" tabindex="0" data-i="6">debido a</span> la escasez de lluvia y a las altas temperaturas, lo que deja a casi un tercio de sus árboles en un estado muy vulnerable. Este clima extremo favorece además el ataque de <span class="w w-moeilijk" role="button" tabindex="0" data-i="53">plagas</span> oportunistas, un <span class="w w-nieuw" role="button" tabindex="0" data-i="10">asunto</span> que inquieta a los expertos medioambientales porque la capacidad de recuperación del <span class="w w-moeilijk" role="button" tabindex="0" data-i="52">arbolado</span> resulta cada vez más reducida.</p><div class="src">Bron: <a href="https://www.eldiario.es/sociedad/bosques-parques-nacionales-vez-peor-mapa-dano-forestal-espana_1_13726737.html" rel="noopener" target="_blank">elDiario.es</a></div></article></section>
+
+<section class="pulse"><div class="row"><span><span class="fl off">🔥 0</span> <span class="who">Margot</span></span><span><span class="fl off">🔥 0</span> <span class="who">Thomas</span></span></div><div class="mini" aria-label="Herhalingen per dag, laatste 7 dagen"><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>ma</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>di</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>wo</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>do</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>vr</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>za</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>zo</span></div></div><div class="row"><span>Gisteren <b class="who">0</b> herhalingen</span><span>7 dagen <b class="who">0</b></span><a href="../stats/">Alle statistieken →</a></div></section>
+<div class="foot">Noticias reales de las fuentes enlazadas, contadas de nuevo en español
+(nivel B2) por Gemini. Comprueba los detalles en el artículo original.<br>
+<a href="archief.html">Archief</a> · bijgewerkt 05:00</div>
+</div>
+<div class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-live="polite"><div class="card">
+<div class="grip"></div><div class="kind"></div><div class="sw"></div><div class="st"></div>
+<div class="snl"></div><button class="close" type="button">Sluiten</button></div></div>
+<script type="application/json" id="words">[{"w": "estar a reventar", "nl": "propvol zijn", "t": "werkwoord", "k": "nieuw"}, {"w": "presentarse (a un puesto)", "nl": "verschenen (zich melden)", "t": "werkwoord", "k": "herhaald"}, {"w": "tomar en serio", "nl": "serieus nemen", "t": "uitdrukking", "k": "nieuw"}, {"w": "desde luego", "nl": "zeker, absoluut", "t": "bijwoord", "k": "nieuw"}, {"w": "la detención", "nl": "de arrestatie", "t": "zelfst. nw. (vr.)", "k": "herhaald"}, {"w": "en cambio", "nl": "daarentegen", "t": "voegwoord", "k": "herhaald"}, {"w": "debido a", "nl": "vanwege", "t": "voorzetsel", "k": "nieuw"}, {"w": "aguantar", "nl": "uithouden, verdragen", "t": "werkwoord", "k": "herhaald"}, {"w": "resolver", "nl": "oplossen", "t": "werkwoord", "k": "nieuw"}, {"w": "tardar", "nl": "lang doen over, tijd kosten", "t": "werkwoord", "k": "nieuw"}, {"w": "el asunto", "nl": "de kwestie, de zaak", "t": "zelfst. nw. (mnl.)", "k": "nieuw"}, {"w": "la pista", "nl": "de baan (startbaan)", "t": "zelfst. nw. (vr.)", "k": "nieuw"}, {"w": "ajeno/a", "nl": "van een ander, vreemd", "t": "bijv. nw.", "k": "nieuw"}, {"w": "a puerta cerrada", "nl": "achter gesloten deuren", "t": "uitdrukking", "k": "moeilijk"}, {"w": "baño de masas", "nl": "massaal publiek eerbetoon", "t": "uitdrukking", "k": "moeilijk"}, {"w": "expresident", "nl": "oud-president", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "auditorio", "nl": "gehoorzaal, aula", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "amnistía", "nl": "amnestie", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "atajo", "nl": "kortere wegen, sluiproutes", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "el patrimonio (cultural)", "nl": "het cultureel erfgoed", "t": "zelfst. nw. (mnl.)", "k": "nieuw"}, {"w": "la publicación", "nl": "de publicaties", "t": "zelfst. nw. (vr.)", "k": "herhaald"}, {"w": "estar al día", "nl": "bij zijn", "t": "uitdrukking", "k": "nieuw"}, {"w": "dejar tirado/a", "nl": "in de steek laten", "t": "uitdrukking", "k": "nieuw"}, {"w": "un montón", "nl": "een hoop", "t": "zelfst. nw. (mnl.)", "k": "nieuw"}, {"w": "para que", "nl": "opdat, zodat", "t": "voegwoord", "k": "nieuw"}, {"w": "recopilación", "nl": "verzameling, overzicht", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "emergente", "nl": "opkomend", "t": "bijv. nw.", "k": "moeilijk"}, {"w": "punzante", "nl": "scherp, doordringend", "t": "bijv. nw.", "k": "moeilijk"}, {"w": "la multinacional", "nl": "het multinationale bedrijf", "t": "zelfst. nw. (vr.)", "k": "nieuw"}, {"w": "por ahora", "nl": "voorlopig", "t": "bijwoord", "k": "herhaald"}, {"w": "el interés", "nl": "de interesse", "t": "zelfst. nw. (mnl.)", "k": "nieuw"}, {"w": "la pyme", "nl": "het mkb-bedrijf", "t": "zelfst. nw. (vr.)", "k": "nieuw"}, {"w": "equivalencia", "nl": "gelijkwaardigheid, wisselkoers 1:1", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "comarca", "nl": "streek, gewest", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "divisa", "nl": "valuta, munteenheid", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "el puesto (de trabajo)", "nl": "de functie, de baan", "t": "", "k": "herhaald"}, {"w": "desanimado/a", "nl": "ontmoedigd", "t": "bijv. nw.", "k": "herhaald"}, {"w": "alcanzar", "nl": "bereiken", "t": "werkwoord", "k": "herhaald"}, {"w": "cumplir", "nl": "vervullen, nakomen", "t": "werkwoord", "k": "nieuw"}, {"w": "ceremonial", "nl": "ceremonieel, plechtigheden", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "subvención", "nl": "subsidie", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "filóloga", "nl": "taalkundige, filologe", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "la Formación Profesional (FP)", "nl": "het beroepsonderwijs (mbo)", "t": "zelfst. nw. (vr.)", "k": "nieuw"}, {"w": "el bajo", "nl": "de benedenwoning, begane grond", "t": "zelfst. nw. (mnl.)", "k": "herhaald"}, {"w": "sin ánimo de lucro", "nl": "zonder winstoogmerk", "t": "uitdrukking", "k": "moeilijk"}, {"w": "titularidad", "nl": "eigendom, beheer", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "ir con prisa", "nl": "haast hebben", "t": "uitdrukking", "k": "nieuw"}, {"w": "propio/a", "nl": "eigen", "t": "bijv. nw.", "k": "herhaald"}, {"w": "hermético", "nl": "luchtdicht", "t": "bijv. nw.", "k": "moeilijk"}, {"w": "encimera", "nl": "aanrecht", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "las fiestas (del pueblo)", "nl": "het dorpsfeest", "t": "", "k": "herhaald"}, {"w": "empeoramiento", "nl": "verslechtering", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "arbolado", "nl": "het bomenbestand", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "plaga", "nl": "plagen, insectenplagen", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}]</script>
+<script>
+const W = JSON.parse(document.getElementById('words').textContent);
+const sheet = document.getElementById('sheet');
+const KIND = {nieuw:'Recent geleerd in Anki', herhaald:'Herhaald in Anki', fout:'Fout beantwoord in Anki', moeilijk:'Moeilijk woord'};
+let current = null;
+function close(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true');
+  if(current) current.classList.remove('on'); current = null; }
+function open(el){
+  if(current === el){ close(); return; }
+  if(current) current.classList.remove('on');
+  const w = W[+el.dataset.i];
+  const k = sheet.querySelector('.kind'); k.className = 'kind ' + w.k; k.textContent = KIND[w.k];
+  sheet.querySelector('.sw').textContent = w.w;
+  sheet.querySelector('.st').textContent = w.t || '';
+  sheet.querySelector('.snl').textContent = w.nl || '–';
+  el.classList.add('on'); current = el;
+  sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false');
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-i]');
+  if(el){ open(el); return; }
+  if(e.target.closest('.close')) close();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') close();
+  const el = e.target.closest && e.target.closest('.w[data-i]');
+  if(el && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); open(el); }
+});
+</script>
+</body></html>
