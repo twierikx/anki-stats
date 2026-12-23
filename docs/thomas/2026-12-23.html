@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>El diario de Thomas · 23-12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f5ef; --paper:#fffdf9; --ink:#1f1d1a; --muted:#6f6a61; --rule:#e4ded2;
+  --new:#2e8b57; --wrong:#c63a2f; --hard:#8b8476; --accent:#1f1d1a;
+  --l-new:rgba(46,139,87,.55); --l-rev:rgba(46,139,87,.4); --l-wrong:rgba(198,58,47,.42); --l-hard:rgba(139,132,118,.55);
+  --sheet:#ffffff; --shadow:0 -8px 30px rgba(30,25,15,.16); --chip:#efe9dd; --flame:#d9822b;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121211; --paper:#1a1918; --ink:#ece8e0; --muted:#a39d92; --rule:#2e2c29;
+    --new:#5cc985; --wrong:#ff6f61; --hard:#9b9488; --accent:#ece8e0;
+    --l-new:rgba(92,201,133,.5); --l-rev:rgba(92,201,133,.38); --l-wrong:rgba(255,111,97,.45); --l-hard:rgba(155,148,136,.55);
+    --sheet:#232220; --shadow:0 -8px 30px rgba(0,0,0,.5); --chip:#2b2926; --flame:#f0a04b;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Literata",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.62;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:22px 18px 140px}
+.sans,h1,h2,.kicker,.rubric,.legend,.review h3,.sheet,.foot,button,.sec{
+  font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:18px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:44px;line-height:1;margin:6px 0 8px;font-weight:800;letter-spacing:-.02em;
+  font-variation-settings:"opsz" 96}
+.date{font-size:16px;color:var(--muted);font-style:italic}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;color:var(--muted);
+  padding:12px 0 16px;border-bottom:1px solid var(--rule)}
+.legend b{color:var(--ink);font-weight:700}
+.legend .hint{flex-basis:100%;font-size:13.5px}
+article{padding:22px 0 20px;border-bottom:1px solid var(--rule)}
+.rubric{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.rubric.positivo{color:var(--new)}
+h2{font-size:27px;line-height:1.15;margin:0 0 10px;font-weight:700;letter-spacing:-.01em;
+  font-variation-settings:"opsz" 48}
+article.lead{border-bottom:3px solid var(--accent);padding-bottom:24px}
+article.lead h2{font-size:34px;line-height:1.08;font-weight:800;margin-bottom:14px}
+article.lead p:first-child::first-line{font-weight:600}
+article p{margin:0 0 10px}
+.breves{padding-top:22px}
+.sec{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin:0;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.breves article{padding:14px 0 12px}
+.breves h2{font-size:20.5px;margin-bottom:6px}
+.breves article p{font-size:17.5px;line-height:1.55}
+.breves .rubric{font-size:11.5px;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted)}
+.src a{color:inherit;text-underline-offset:3px}
+.w{cursor:pointer;text-underline-offset:5px;text-decoration-skip-ink:auto;
+  border-radius:3px;transition:background .15s;-webkit-tap-highlight-color:transparent}
+.w-nieuw{text-decoration:underline 1.5px var(--l-new)}
+.w-herhaald{text-decoration:underline 1.5px var(--l-rev)}
+.w-fout{text-decoration:underline wavy 1px var(--l-wrong)}
+.w-moeilijk{text-decoration:underline dotted 1.5px var(--l-hard)}
+.w.on,.w:focus-visible{background:var(--chip);outline:none}
+.sample{cursor:default;font-style:normal;font-family:"Literata",Georgia,serif;color:var(--ink)}
+.review{margin-top:26px;padding:18px;border:1px solid var(--rule);border-radius:16px;background:var(--paper)}
+.review h3{margin:0 0 4px;font-size:20px}
+.review p{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-family:"Literata",Georgia,serif;font-size:17px;color:var(--ink);
+  background:var(--chip);border:1.5px solid transparent;border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip.on{border-color:var(--wrong)}
+.pulse{margin-top:22px;padding:16px 18px;border:1px solid var(--rule);border-radius:16px;
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:14.5px;color:var(--muted)}
+.pulse .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.pulse .who{color:var(--ink);font-weight:600}
+.pulse .fl{color:var(--flame);font-weight:700}
+.pulse .fl.off{color:var(--muted);font-weight:600}
+.mini{display:flex;gap:6px;align-items:flex-end;height:44px;margin:14px 0 4px}
+.mini div{flex:1;text-align:center}
+.mini i{display:block;border-radius:3px 3px 1px 1px;background:var(--l-new);min-height:3px}
+.mini i.zero{background:var(--rule)}
+.mini span{display:block;font-size:11.5px;margin-top:4px}
+.pulse a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.foot{margin-top:28px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.foot a{color:inherit}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;
+  transform:translateY(110%);visibility:hidden;pointer-events:none;
+  transition:transform .22s ease-out,visibility 0s .22s}
+.sheet.open{transform:none;visibility:visible;pointer-events:auto;transition:transform .22s ease-out}
+.sheet .card{width:100%;max-width:640px;background:var(--sheet);box-shadow:var(--shadow);
+  border-radius:20px 20px 0 0;padding:14px 20px calc(18px + env(safe-area-inset-bottom))}
+.grip{width:40px;height:4px;border-radius:2px;background:var(--rule);margin:0 auto 12px}
+.kind{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.kind.nieuw,.kind.herhaald{color:var(--new)} .kind.fout{color:var(--wrong)} .kind.moeilijk{color:var(--muted)}
+.sw{font-size:32px;font-weight:800;line-height:1.1;margin:4px 0 2px}
+.st{font-size:15px;color:var(--muted)}
+.snl{font-family:"Literata",Georgia,serif;font-size:21px;margin:10px 0 14px}
+.close{width:100%;font-size:16px;font-weight:600;padding:12px;border-radius:12px;border:0;
+  background:var(--chip);color:var(--ink);cursor:pointer}
+@media (max-width:380px){h1{font-size:38px}h2{font-size:24px}article.lead h2{font-size:29px}body{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style></head>
+<body><div class="wrap">
+<header><div class="kicker">El diario de Thomas</div>
+<h1>Noticias de hoy</h1><div class="date">miércoles, 23 de diciembre de 2026</div></header>
+<div class="legend"><span><span class="w w-nieuw sample">groen</span> <b>5</b> uit je Anki</span><span><span class="w w-fout sample">rood</span> <b>11</b> fout beantwoord</span><span><span class="w w-moeilijk sample">gestippeld</span> <b>10</b> moeilijk</span><span class="hint">Tik op een woord voor de vertaling.</span></div>
+<article class="lead"><span class="rubric">Política</span><h2>Feijóo elige a Cayetana Álvarez como presidenta</h2><p>El Partido Popular ha anunciado que Cayetana Álvarez de Toledo presidirá el Congreso de los Diputados tras un acuerdo con Vox. Esta decisión busca <span class="w w-fout" role="button" tabindex="0" data-i="0">reforzar</span> el control en las Cortes Generales al inicio de la <span class="w w-moeilijk" role="button" tabindex="0" data-i="4">legislatura</span>. Por su parte, Alberto Núñez Feijóo ha decidido que Pedro Rollán siga al frente del Senado para mantener la estabilidad institucional. La elección de la diputada supone un perfil muy <span class="w w-herhaald" role="button" tabindex="0" data-i="3">firme</span> y conocido en la política española. Desde la oposición critican que este pacto preliminar <span class="w w-fout" role="button" tabindex="0" data-i="2">excluye</span> un programa de gobierno detallado y transparente. Mientras tanto, los partidos intentan <span class="w w-fout" role="button" tabindex="0" data-i="1">asimilar</span> los cambios en la <span class="w w-moeilijk" role="button" tabindex="0" data-i="5">cámara</span> baja.</p><div class="src">Bron: <a href="https://www.eldiario.es/politica/feijoo-elige-cayetana-alvarez-toledo-presidenta-congreso_1_13753468.html" rel="noopener" target="_blank">elDiario.es</a></div></article><article><span class="rubric">Economía</span><h2>El Congreso aprueba la subida de pensiones</h2><p>El Congreso de los Diputados ha <span class="w w-moeilijk" role="button" tabindex="0" data-i="11">convalidado</span> el real decreto para subir las pensiones y prorrogar las cuotas de los <span class="w w-moeilijk" role="button" tabindex="0" data-i="12">autónomos</span> en 2027. La medida busca <span class="w w-fout" role="button" tabindex="0" data-i="7">beneficiar</span> a los sectores más vulnerables frente al <span class="w w-fout" role="button" tabindex="0" data-i="10">costo</span> de la vida actual. Sin embargo, algunos colectivos han denunciado la <span class="w w-fout" role="button" tabindex="0" data-i="9">exclusión</span> de ciertos grupos en las nuevas tarifas. El <span class="w w-nieuw" role="button" tabindex="0" data-i="8">ministerio</span> insiste en que estas decisiones son <span class="w w-herhaald" role="button" tabindex="0" data-i="6">obligatorias</span> para garantizar el equilibrio social.</p><div class="src">Bron: <a href="https://www.eldiario.es/economia/congreso-aprueba-subida-3-5-pensiones-prorroga-cuotas-autonomos-2027_1_13751573.html" rel="noopener" target="_blank">elDiario.es</a></div></article><article><span class="rubric">España</span><h2>El Supremo confirma la condena a Rubiales</h2><p>El Tribunal Supremo ha <span class="w w-moeilijk" role="button" tabindex="0" data-i="14">ratificado</span> la condena contra Luis Rubiales por el beso no consentido a Jenni Hermoso tras la final del mundial. Los jueces rechazan el <span class="w w-moeilijk" role="button" tabindex="0" data-i="15">recurso</span> de la defensa y consideran que el acto constituyó una agresión sexual. La sentencia subraya que la <span class="w w-fout" role="button" tabindex="0" data-i="13">apariencia</span> de alegría en una celebración deportiva no justifica invadir la intimidad corporal. Así, se confirma la multa económica impuesta al expresidente de la federación.</p><div class="src">Bron: <a href="https://www.eldiario.es/politica/supremo-confirma-beso-rubiales-impuso-jenni-hermoso-agresion-sexual_1_13735920.html" rel="noopener" target="_blank">elDiario.es</a></div></article><article><span class="rubric positivo">España</span><h2>Abre el nuevo túnel de la A-5 en Madrid</h2><p>Tras más de dos años de obras y una constante transformación urbana, la A-5 abre este miércoles su nuevo túnel al tráfico. El <span class="w w-moeilijk" role="button" tabindex="0" data-i="17">subterráneo</span> conecta los barrios del suroeste para eliminar una histórica barrera entre los <span class="w w-moeilijk" role="button" tabindex="0" data-i="18">vecinos</span> de la zona. Durante este largo <span class="w w-fout" role="button" tabindex="0" data-i="16">transcurso</span>, los residentes han convivido con desvíos y obras complejas. Sobre la superficie se proyecta un gran parque público para mejorar la calidad de vida.</p><div class="src">Bron: <a href="https://www.20minutos.es/madrid/historia-un-soterramiento-5-abre-su-tunel-trafico-tras-26-meses-obra-para-unir-sus-orillas-paseo-verde-suroeste_7076653_0.html" rel="noopener" target="_blank">20minutos</a></div></article><section class="breves"><h3 class="sec">En breve</h3><article><span class="rubric positivo">Salud</span><h2>Julieta recibe el alta tras un trasplante histórico</h2><p>Julieta, la bebé operada con los pulmones más pequeños del mundo, ha recibido finalmente el alta hospitalaria en Madrid. La pequeña superó una grave insuficiencia respiratoria gracias a un equipo médico muy <span class="w w-fout" role="button" tabindex="0" data-i="21">dotado</span> y a la generosidad de una familia en un momento <span class="w w-fout" role="button" tabindex="0" data-i="20">solemne</span>. Su <span class="w w-nieuw" role="button" tabindex="0" data-i="19">recuperación</span> representa un hito médico sin precedentes.</p><div class="src">Bron: <a href="https://www.20minutos.es/madrid/julieta-bebe-que-recibio-los-pulmones-mas-pequenos-mundo-recibe-alta-hospital-paz-un-dia-muy-especial_7076927_0.html" rel="noopener" target="_blank">20minutos</a></div></article><article><span class="rubric positivo">Ciencia</span><h2>SpaceX logra recuperar un cohete orbital completo</h2><p>La compañía SpaceX ha conseguido por primera vez recuperar las dos etapas de un cohete orbital en una sola misión. La nave Starship completó con éxito su viaje y descendió hasta los brazos mecánicos de la torre. Este <span class="w w-fout" role="button" tabindex="0" data-i="22">acontecimiento</span> marca un avance fundamental para <span class="w w-moeilijk" role="button" tabindex="0" data-i="23">abaratar</span> los costes de acceso al espacio.</p><div class="src">Bron: <a href="https://www.lavanguardia.com/ciencia/20261222/11715263/spacex-starship-historia-lograr-primera-recuperacion-completa-cohete-orbital.html" rel="noopener" target="_blank">La Vanguardia</a></div></article><article><span class="rubric positivo">Buenas noticias</span><h2>El 11.076 reparte millones con el Gordo de Navidad</h2><p>El número 11.076 ha resultado premiado con el Gordo de la Lotería de Navidad, <span class="w w-fout" role="button" tabindex="0" data-i="21">dotado</span> con millones de euros. Más de mil <span class="w w-moeilijk" role="button" tabindex="0" data-i="25">décimos</span> se vendieron en Aranda de Duero, desatando la alegría entre los agraciados. Los afortunados ya pueden cobrar sus premios en las administraciones <span class="w w-herhaald" role="button" tabindex="0" data-i="24">autorizadas</span>.</p><div class="src">Bron: <a href="https://www.eldiario.es/loteria-de-navidad/gordo-loteria-navidad-2026-11-076_1_13740698.html" rel="noopener" target="_blank">elDiario.es</a></div></article></section>
+<section class="review"><h3>Herhaal deze woorden</h3><p>Deze had je de afgelopen twee weken fout in Anki. Tik voor de betekenis.</p><div class="chips"><button class="chip" data-i="16">el transcurso</button><button class="chip" data-i="26">el aficionado</button><button class="chip" data-i="27">la decadencia</button><button class="chip" data-i="28">sacrificar</button><button class="chip" data-i="20">solemne</button><button class="chip" data-i="29">el capullo / la capulla (coloq.)</button><button class="chip" data-i="30">el anillo</button><button class="chip" data-i="2">excluir</button><button class="chip" data-i="9">la persecución</button><button class="chip" data-i="13">la apariencia</button><button class="chip" data-i="31">ceder</button><button class="chip" data-i="10">el costo</button><button class="chip" data-i="32">concebir</button><button class="chip" data-i="7">beneficiar</button><button class="chip" data-i="33">mudo</button><button class="chip" data-i="34">contradictorio</button><button class="chip" data-i="35">más de + getal</button><button class="chip" data-i="36">pálido</button><button class="chip" data-i="1">asimilar</button><button class="chip" data-i="0">reforzar</button><button class="chip" data-i="37">la deuda</button><button class="chip" data-i="38">emerger</button><button class="chip" data-i="39">el historiador / la historiadora (nm/f)</button><button class="chip" data-i="40">ir pedo (coloq.)</button><button class="chip" data-i="41">la charla</button><button class="chip" data-i="42">clavar</button><button class="chip" data-i="21">dotado</button><button class="chip" data-i="43">la escasez</button><button class="chip" data-i="44">la doctrina</button><button class="chip" data-i="45">la negativa</button><button class="chip" data-i="46">ciertamente</button><button class="chip" data-i="47">originar</button><button class="chip" data-i="22">el acontecimiento</button><button class="chip" data-i="48">quieto</button><button class="chip" data-i="49">diseñar</button><button class="chip" data-i="50">notorio</button><button class="chip" data-i="51">la resaca (coloq.)</button><button class="chip" data-i="52">conforme</button><button class="chip" data-i="53">enterrar</button><button class="chip" data-i="54">precipitar</button></div></section>
+<section class="pulse"><div class="row"><span><span class="fl off">🔥 0</span> <span class="who">Thomas</span></span><span><span class="fl off">🔥 0</span> <span class="who">Margot</span></span></div><div class="mini" aria-label="Herhalingen per dag, laatste 7 dagen"><div><i class="" style="height:36px" title="111 herhalingen"></i><span>do</span></div><div><i class="" style="height:28px" title="86 herhalingen"></i><span>vr</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>za</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>zo</span></div><div><i class="" style="height:35px" title="107 herhalingen"></i><span>ma</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>di</span></div><div><i class="zero" style="height:3px" title="0 herhalingen"></i><span>wo</span></div></div><div class="row"><span>Gisteren <b class="who">0</b> herhalingen</span><span>7 dagen <b class="who">304</b></span><a href="../stats/">Alle statistieken →</a></div></section>
+<div class="foot">Noticias reales de las fuentes enlazadas, contadas de nuevo en español
+(nivel B2) por Gemini. Comprueba los detalles en el artículo original.<br>
+<a href="archief.html">Archief</a> · bijgewerkt 05:01</div>
+</div>
+<div class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-live="polite"><div class="card">
+<div class="grip"></div><div class="kind"></div><div class="sw"></div><div class="st"></div>
+<div class="snl"></div><button class="close" type="button">Sluiten</button></div></div>
+<script type="application/json" id="words">[{"w": "reforzar", "nl": "versterken", "t": "werkwoord", "k": "fout"}, {"w": "asimilar", "nl": "verwerken, opnemen", "t": "werkwoord", "k": "fout"}, {"w": "excluir", "nl": "uitsluiten", "t": "werkwoord", "k": "fout"}, {"w": "firme", "nl": "vast, stevig", "t": "bijv. nw.", "k": "herhaald"}, {"w": "legislatura", "nl": "zittingsperiode", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "cámara", "nl": "kamer (parlement)", "t": "zelfst. nw. (vr.)", "k": "moeilijk"}, {"w": "obligatorio", "nl": "verplicht", "t": "bijv. nw.", "k": "herhaald"}, {"w": "beneficiar", "nl": "ten goede komen", "t": "werkwoord", "k": "fout"}, {"w": "el ministerio", "nl": "ministerie", "t": "zelfst. nw. (mnl.)", "k": "nieuw"}, {"w": "la persecución", "nl": "achtervolging; vervolging", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "el costo", "nl": "kosten", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "convalidar", "nl": "bekrachtigen", "t": "werkwoord", "k": "moeilijk"}, {"w": "autónomo", "nl": "zelfstandige", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "la apariencia", "nl": "uiterlijk, schijn", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "ratificar", "nl": "bekrachtigen", "t": "werkwoord", "k": "moeilijk"}, {"w": "recurso", "nl": "hoger beroep", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "el transcurso", "nl": "verloop", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "subterráneo", "nl": "ondergrondse weg", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "vecino", "nl": "omwonende", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "la recuperación", "nl": "herstel", "t": "zelfst. nw. (vr.)", "k": "nieuw"}, {"w": "solemne", "nl": "plechtig", "t": "bijv. nw.", "k": "fout"}, {"w": "dotado", "nl": "begaafd; uitgerust", "t": "bijv. nw.", "k": "fout"}, {"w": "el acontecimiento", "nl": "gebeurtenis", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "abaratar", "nl": "goedkoper maken", "t": "werkwoord", "k": "moeilijk"}, {"w": "autorizar", "nl": "toestaan, machtigen", "t": "werkwoord", "k": "herhaald"}, {"w": "décimo", "nl": "loten (loterij)", "t": "zelfst. nw. (mnl.)", "k": "moeilijk"}, {"w": "el aficionado", "nl": "liefhebber, fan", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "la decadencia", "nl": "verval", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "sacrificar", "nl": "opofferen", "t": "werkwoord", "k": "fout"}, {"w": "el capullo / la capulla (coloq.)", "nl": "eikel", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "el anillo", "nl": "ring", "t": "zelfst. nw. (mnl.)", "k": "fout"}, {"w": "ceder", "nl": "afstaan; toegeven", "t": "werkwoord", "k": "fout"}, {"w": "concebir", "nl": "bedenken, opvatten", "t": "werkwoord", "k": "fout"}, {"w": "mudo", "nl": "stom; zwijgend", "t": "bijv. nw.", "k": "fout"}, {"w": "contradictorio", "nl": "tegenstrijdig", "t": "bijv. nw.", "k": "fout"}, {"w": "más de + getal", "nl": "meer dan (bij getallen en hoeveelheden)", "t": "uitdrukking", "k": "fout"}, {"w": "pálido", "nl": "bleek", "t": "bijv. nw.", "k": "fout"}, {"w": "la deuda", "nl": "schuld (geld)", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "emerger", "nl": "opduiken", "t": "werkwoord", "k": "fout"}, {"w": "el historiador / la historiadora (nm/f)", "nl": "historicus", "t": "zelfst. nw. (mnl./vr.)", "k": "fout"}, {"w": "ir pedo (coloq.)", "nl": "dronken zijn", "t": "uitdrukking", "k": "fout"}, {"w": "la charla", "nl": "praatje; lezing", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "clavar", "nl": "spijkeren; (coloq.) afzetten", "t": "werkwoord", "k": "fout"}, {"w": "la escasez", "nl": "schaarste", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "la doctrina", "nl": "leer, doctrine", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "la negativa", "nl": "weigering", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "ciertamente", "nl": "zeker, inderdaad", "t": "bijwoord", "k": "fout"}, {"w": "originar", "nl": "veroorzaken, doen ontstaan", "t": "werkwoord", "k": "fout"}, {"w": "quieto", "nl": "stil, roerloos", "t": "bijv. nw.", "k": "fout"}, {"w": "diseñar", "nl": "ontwerpen", "t": "werkwoord", "k": "fout"}, {"w": "notorio", "nl": "opvallend; berucht", "t": "bijv. nw.", "k": "fout"}, {"w": "la resaca (coloq.)", "nl": "de kater", "t": "zelfst. nw. (vr.)", "k": "fout"}, {"w": "conforme", "nl": "tevreden, akkoord; volgens", "t": "bijv. nw.", "k": "fout"}, {"w": "enterrar", "nl": "begraven", "t": "werkwoord", "k": "fout"}, {"w": "precipitar", "nl": "haasten; neerstorten", "t": "werkwoord", "k": "fout"}]</script>
+<script>
+const W = JSON.parse(document.getElementById('words').textContent);
+const sheet = document.getElementById('sheet');
+const KIND = {nieuw:'Recent geleerd in Anki', herhaald:'Herhaald in Anki', fout:'Fout beantwoord in Anki', moeilijk:'Moeilijk woord'};
+let current = null;
+function close(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true');
+  if(current) current.classList.remove('on'); current = null; }
+function open(el){
+  if(current === el){ close(); return; }
+  if(current) current.classList.remove('on');
+  const w = W[+el.dataset.i];
+  const k = sheet.querySelector('.kind'); k.className = 'kind ' + w.k; k.textContent = KIND[w.k];
+  sheet.querySelector('.sw').textContent = w.w;
+  sheet.querySelector('.st').textContent = w.t || '';
+  sheet.querySelector('.snl').textContent = w.nl || '–';
+  el.classList.add('on'); current = el;
+  sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false');
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-i]');
+  if(el){ open(el); return; }
+  if(e.target.closest('.close')) close();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') close();
+  const el = e.target.closest && e.target.closest('.w[data-i]');
+  if(el && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); open(el); }
+});
+</script>
+</body></html>
